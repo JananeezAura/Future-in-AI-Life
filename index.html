@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BotForge — Premium AI Bots Marketplace</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0a0f;
+      --surface: #131320;
+      --card: #1a1a2e;
+      --accent: #7c3aed;
+      --accent-glow: #a78bfa;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --border: #1e1e30;
+      --green: #10b981;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* --- NAV --- */
+    nav {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.2rem 6%; position: sticky; top: 0; z-index: 100;
+      background: rgba(10,10,15,0.85); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .logo { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.5px; }
+    .logo span { color: var(--accent); }
+    nav .links { display: flex; gap: 2rem; align-items: center; }
+    nav a { color: var(--muted); text-decoration: none; font-weight: 500; transition: color .2s; }
+    nav a:hover { color: var(--text); }
+    .btn { display: inline-block; padding: 0.6rem 1.4rem; border-radius: 8px; font-weight: 600; text-decoration: none; cursor: pointer; border: none; font-size: 0.95rem; transition: all .2s; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: #6d28d9; box-shadow: 0 0 24px rgba(124,58,237,0.4); }
+    .btn-outline { border: 1.5px solid var(--border); color: var(--text); background: transparent; }
+    .btn-outline:hover { border-color: var(--accent); }
+
+    /* --- HERO --- */
+    .hero {
+      text-align: center; padding: 6rem 6% 4rem;
+      background: radial-gradient(ellipse at 50% 0%, rgba(124,58,237,0.12), transparent 60%);
+    }
+    .hero .badge {
+      display: inline-block; padding: 0.3rem 1rem; border-radius: 99px;
+      border: 1px solid var(--border); font-size: 0.85rem; color: var(--accent-glow);
+      margin-bottom: 1.5rem; background: rgba(124,58,237,0.08);
+    }
+    .hero h1 { font-size: clamp(2.4rem, 5vw, 3.8rem); font-weight: 800; letter-spacing: -1px; line-height: 1.15; }
+    .hero h1 span { background: linear-gradient(135deg, var(--accent-glow), #c084fc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero p { color: var(--muted); font-size: 1.15rem; max-width: 560px; margin: 1.2rem auto 2rem; }
+    .hero .cta-row { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .hero .stats { display: flex; gap: 3rem; justify-content: center; margin-top: 3.5rem; flex-wrap: wrap; }
+    .hero .stats div { text-align: center; }
+    .hero .stats .num { font-size: 1.8rem; font-weight: 700; color: var(--accent-glow); }
+    .hero .stats .lbl { font-size: 0.85rem; color: var(--muted); }
+
+    /* --- BOTS GRID --- */
+    section { padding: 4rem 6%; }
+    .section-title { text-align: center; margin-bottom: 3rem; }
+    .section-title h2 { font-size: 2rem; font-weight: 700; letter-spacing: -0.5px; }
+    .section-title p { color: var(--muted); margin-top: 0.4rem; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; max-width: 1100px; margin: 0 auto; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 1.8rem; transition: border-color .25s, transform .25s, box-shadow .25s;
+    }
+    .card:hover { border-color: var(--accent); transform: translateY(-4px); box-shadow: 0 12px 40px rgba(124,58,237,0.1); }
+    .card .icon { font-size: 2.2rem; margin-bottom: 0.8rem; }
+    .card h3 { font-size: 1.25rem; font-weight: 700; margin-bottom: 0.4rem; }
+    .card .desc { color: var(--muted); font-size: 0.92rem; margin-bottom: 1rem; line-height: 1.5; }
+    .card .tags { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 1.2rem; }
+    .card .tag { font-size: 0.75rem; padding: 0.2rem 0.7rem; border-radius: 99px; background: rgba(124,58,237,0.12); color: var(--accent-glow); }
+    .card .bottom { display: flex; justify-content: space-between; align-items: center; }
+    .card .price { font-size: 1.5rem; font-weight: 700; }
+    .card .price small { font-size: 0.8rem; color: var(--muted); font-weight: 400; }
+
+    /* --- FEATURES --- */
+    .features { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .feat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2rem; max-width: 1000px; margin: 0 auto; }
+    .feat { text-align: center; }
+    .feat .icon { font-size: 2rem; margin-bottom: 0.6rem; }
+    .feat h4 { font-weight: 700; margin-bottom: 0.3rem; }
+    .feat p { color: var(--muted); font-size: 0.9rem; }
+
+    /* --- TESTIMONIALS --- */
+    .testimonials .t-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; max-width: 1000px; margin: 0 auto; }
+    .t-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 1.5rem; }
+    .t-card .stars { color: #f59e0b; font-size: 1rem; margin-bottom: 0.6rem; }
+    .t-card .quote { font-style: italic; margin-bottom: 1rem; color: var(--text); }
+    .t-card .author { display: flex; align-items: center; gap: 0.7rem; }
+    .t-card .avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85rem; }
+    .t-card .name { font-weight: 600; font-size: 0.9rem; }
+    .t-card .role { font-size: 0.78rem; color: var(--muted); }
+
+    /* --- CTA --- */
+    .cta-section { text-align: center; padding: 5rem 6%; background: radial-gradient(ellipse at 50% 100%, rgba(124,58,237,0.1), transparent 60%); }
+    .cta-section h2 { font-size: 2rem; font-weight: 700; margin-bottom: 0.8rem; }
+    .cta-section p { color: var(--muted); max-width: 480px; margin: 0 auto 1.8rem; }
+
+    /* --- FOOTER --- */
+    footer { border-top: 1px solid var(--border); padding: 2rem 6%; text-align: center; color: var(--muted); font-size: 0.85rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--text); }
+
+    /* Mobile nav */
+    @media (max-width: 640px) {
+      nav .links { display: none; }
+      .hero .stats { gap: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo">Bot<span>Forge</span></div>
+    <div class="links">
+      <a href="#bots">Bots</a>
+      <a href="#features">Features</a>
+      <a href="#testimonials">Reviews</a>
+      <a href="mailto:hello@botforge.ai" class="btn btn-outline">Contact</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="badge">🚀 50+ AI bots ready to deploy</div>
+    <h1>Supercharge Your Business<br>with <span>Premium AI Bots</span></h1>
+    <p>Ready-to-deploy AI chatbots, automation agents, and custom GPT models — built for sales, support, and productivity.</p>
+    <div class="cta-row">
+      <a href="#bots" class="btn btn-primary" style="font-size:1.05rem; padding:0.75rem 2rem;">Browse Marketplace</a>
+      <a href="#" class="btn btn-outline" style="font-size:1.05rem; padding:0.75rem 2rem;">Request Custom Bot</a>
+    </div>
+    <div class="stats">
+      <div><div class="num">1,200+</div><div class="lbl">Bots Sold</div></div>
+      <div><div class="num">4.9★</div><div class="lbl">Avg Rating</div></div>
+      <div><div class="num">24/7</div><div class="lbl">Support</div></div>
+    </div>
+  </header>
+
+  <!-- BOTS -->
+  <section id="bots">
+    <div class="section-title">
+      <h2>🔥 Trending AI Bots</h2>
+      <p>Plug-and-play bots trusted by thousands of businesses worldwide.</p>
+    </div>
+    <div class="grid">
+
+      <div class="card">
+        <div class="icon">💬</div>
+        <h3>SalesGPT Pro</h3>
+        <p class="desc">AI sales agent that qualifies leads, answers product questions, and closes deals 24/7 on your website.</p>
+        <div class="tags"><span class="tag">Sales</span><span class="tag">NLP</span><span class="tag">CRM Sync</span></div>
+        <div class="bottom">
+          <div class="price">$49<small>/mo</small></div>
+          <a href="#" class="btn btn-primary">Buy Now</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="icon">🎧</div>
+        <h3>SupportBot AI</h3>
+        <p class="desc">Instant customer support with FAQ handling, ticket creation, and multi-language support baked in.</p>
+        <div class="tags"><span class="tag">Support</span><span class="tag">Multi-lang</span><span class="tag">Zendesk</span></div>
+        <div class="bottom">
+          <div class="price">$39<small>/mo</small></div>
+          <a href="#" class="btn btn-primary">Buy Now</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="icon">📊</div>
+        <h3>DataCrunch AI</h3>
+        <p class="desc">Automated data analysis bot. Upload CSV/Excel and get instant insights, charts, and executive summaries.</p>
+        <div class="tags"><span class="tag">Analytics</span><span class="tag">GPT-4</span><span class="tag">Reports</span></div>
+        <div class="bottom">
+          <div class="price">$79<small>/mo</small></div>
+          <a href="#" class="btn btn-primary">Buy Now</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="icon">📝</div>
+        <h3>ContentForge</h3>
+        <p class="desc">SEO-optimized blog posts, social captions, and email sequences — all generated with your brand voice.</p>
+        <div class="tags"><span class="tag">Content</span><span class="tag">SEO</span><span class="tag">Brand Voice</span></div>
+        <div class="bottom">
+          <div class="price">$29<small>/mo</small></div>
+          <a href="#" class="btn btn-primary">Buy Now</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="icon">🤖</div>
+        <h3>RecruitBot</h3>
+        <p class="desc">AI recruitment assistant: screens resumes, schedules interviews, and ranks candidates automatically.</p>
+        <div class="tags"><span class="tag">HR</span><span class="tag">ATS</span><span class="tag">Automation</span></div>
+        <div class="bottom">
+          <div class="price">$59<small>/mo</small></div>
+          <a href="#" class="btn btn-primary">Buy Now</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="icon">🛡️</div>
+        <h3>GuardBot Security</h3>
+        <p class="desc">AI-powered threat detection bot that monitors your systems 24/7 and alerts you before breaches happen.</p>
+        <div class="tags"><span class="tag">Security</span><span class="tag">SOC</span><span class="tag">Real-time</span></div>
+        <div class="bottom">
+          <div class="price">$99<small>/mo</small></div>
+          <a href="#" class="btn btn-primary">Buy Now</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features" id="features">
+    <div class="section-title">
+      <h2>Why BotForge?</h2>
+      <p>Everything you need to deploy AI at scale.</p>
+    </div>
+    <div class="feat-grid">
+      <div class="feat"><div class="icon">⚡</div><h4>One-Click Deploy</h4><p>Go live in minutes with zero configuration required.</p></div>
+      <div class="feat"><div class="icon">🔌</div><h4>API & Webhooks</h4><p>Integrates with Slack, Discord, WhatsApp, and 50+ tools.</p></div>
+      <div class="feat"><div class="icon">🧠</div><h4>Custom Fine-Tuning</h4><p>Each bot adapts to your brand, tone, and knowledge base.</p></div>
+      <div class="feat"><div class="icon">📈</div><h4>Analytics Dashboard</h4><p>Track conversations, conversions, and ROI in real time.</p></div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials" id="testimonials">
+    <div class="section-title">
+      <h2>💬 What Our Customers Say</h2>
+    </div>
+    <div class="t-grid">
+      <div class="t-card">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"SalesGPT increased our conversion rate by 35% in the first month. Absolutely worth every penny."</p>
+        <div class="author"><div class="avatar">JD</div><div><div class="name">James Dalton</div><div class="role">CEO, CloudStack</div></div></div>
+      </div>
+      <div class="t-card">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"SupportBot handles 80% of our tickets without human intervention. Our team loves it."</p>
+        <div class="author"><div class="avatar">SM</div><div><div class="name">Sarah Mitchell</div><div class="role">Head of CX, RetailX</div></div></div>
+      </div>
+      <div class="t-card">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"We tried 5 different chatbot platforms. BotForge is by far the easiest and most powerful."</p>
+        <div class="author"><div class="avatar">RK</div><div><div class="name">Ravi Kumar</div><div class="role">CTO, FinEdge</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <h2>Ready to Automate Your Business?</h2>
+    <p>Join 1,200+ companies already using BotForge AI bots to save time and grow revenue.</p>
+    <a href="#bots" class="btn btn-primary" style="font-size:1.05rem; padding:0.75rem 2rem;">Get Started Now →</a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div>© 2025 BotForge. All rights reserved.</div>
+    <div>
+      <a href="#">Privacy</a> &nbsp;·&nbsp; <a href="#">Terms</a> &nbsp;·&nbsp; <a href="#">Twitter</a> &nbsp;·&nbsp; <a href="#">Discord</a>
+    </div>
+  </footer>
+
+</body>
+</html>
